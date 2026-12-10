@@ -8,13 +8,17 @@ import javafx.scene.image.Image
   */
 trait AppInfo {
   val name: String
+
   val version: Version
 
   val title: String
 
   val copyrightYears: String
+
   val copyrightHolder: String
+
   val license: String
+
   val website: String
 
   def getMainIcon(size: Int): InputStream
