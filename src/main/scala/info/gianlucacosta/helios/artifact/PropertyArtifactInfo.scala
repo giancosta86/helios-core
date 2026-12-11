@@ -8,28 +8,28 @@ import java.util.Properties
  * located in the same package as the concrete class.
  */
 trait PropertyArtifactInfo extends ArtifactInfo {
-  private val properties =
+  private lazy val properties =
     new Properties() {
       load(
-        getClass.getResourceAsStream("ArtifactInfo.properties")
+        PropertyArtifactInfo.this.getClass.getResourceAsStream("ArtifactInfo.properties")
       )
     }
 
-  val name: String =
+  lazy val name: String =
     properties.getProperty("name")
 
-  val version: String =
+  lazy val version: String =
     properties.getProperty("version")
 
-  val copyrightYears: String =
+  lazy val copyrightYears: String =
     properties.getProperty("copyrightYears")
 
-  val copyrightHolder: String =
+  lazy val copyrightHolder: String =
     properties.getProperty("copyrightHolder")
 
-  val license: String =
+  lazy val license: String =
     properties.getProperty("license")
 
-  val website: String =
+  lazy val website: String =
     properties.getProperty("website")
 }

@@ -4,21 +4,21 @@ package info.gianlucacosta.helios.artifact
  * Provides information about an artifact - such as an app or a library.
  */
 trait ArtifactInfo {
-  val name: String
+  def name: String
 
-  val version: String
+  def version: String
 
-  val title: String =
+  def title: String =
     s"${name} ${version}"
 
-  val copyrightYears: String
+  def copyrightYears: String
 
-  val copyrightHolder: String
+  def copyrightHolder: String
 
-  val license: String
+  def license: String
 
-  val website: String
+  def website: String
 
-  val release: Boolean =
+  def release: Boolean =
     !version.endsWith("-SNAPSHOT")
 }
