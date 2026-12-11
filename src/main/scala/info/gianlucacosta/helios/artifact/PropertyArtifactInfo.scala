@@ -7,7 +7,7 @@ import java.util.Properties
  * a <b>ArtifactInfo.properties</b> file
  * located in the same package as the concrete class.
  */
-abstract class PropertyArtifactInfo extends ArtifactInfo {
+trait PropertyArtifactInfo extends ArtifactInfo {
   private val properties =
     new Properties() {
       load(
