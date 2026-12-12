@@ -1,5 +1,7 @@
 package info.gianlucacosta.helios
 
+import scala.reflect.{ClassTag, classTag}
+
 package object reflection {
   implicit class ClassExtensions(self: Class[_]) {
     /**
@@ -23,5 +25,17 @@ package object reflection {
         declaredInterfaces ++ parentsOfDeclaredInterfaces ++ inheritedInterfaces
       }
     }
+  }
+
+  implicit class AnyRefExtensions(self: AnyRef) {
+    /**
+     * Tries to convert the current instance to the given type argument - which is NOT erased at runtime;
+     * if the cast if possible, returns Some with the cast instance - or None otherwise.
+     */
+    def as[T: ClassTag](): Option[T] =
+      if (classTag[T].runtimeClass.isInstance(self))
+        Some(self.asInstanceOf[T])
+      else
+        None
   }
 }
