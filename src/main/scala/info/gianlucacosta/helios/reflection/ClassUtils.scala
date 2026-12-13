@@ -1,8 +1,6 @@
-package info.gianlucacosta.helios
+package info.gianlucacosta.helios.reflection
 
-import scala.reflect.{ClassTag, classTag}
-
-package object reflection {
+object ClassUtils {
   implicit class ClassExtensions(self: Class[_]) {
     /**
      * Returns the set of all the interfaces implemented - directed or indirectly - by this class.
@@ -25,17 +23,5 @@ package object reflection {
         declaredInterfaces ++ parentsOfDeclaredInterfaces ++ inheritedInterfaces
       }
     }
-  }
-
-  implicit class AnyRefExtensions(self: AnyRef) {
-    /**
-     * Tries to convert the current instance to the given type argument - which is NOT erased at runtime;
-     * if the cast if possible, returns Some with the cast instance - or None otherwise.
-     */
-    def safeAs[T: ClassTag]: Option[T] =
-      if (classTag[T].runtimeClass.isInstance(self))
-        Some(self.asInstanceOf[T])
-      else
-        None
   }
 }
