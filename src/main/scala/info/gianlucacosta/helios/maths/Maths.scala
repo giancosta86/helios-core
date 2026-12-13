@@ -1,4 +1,4 @@
-package info.gianlucacosta.helios.mathutils
+package info.gianlucacosta.helios.maths
 
 /**
   * General-purpose mathematical functions

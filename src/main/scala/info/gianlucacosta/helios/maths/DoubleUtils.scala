@@ -1,4 +1,4 @@
-package info.gianlucacosta.helios.mathutils
+package info.gianlucacosta.helios.maths
 
 import java.text.NumberFormat
 import java.util.Locale
