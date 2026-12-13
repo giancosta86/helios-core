@@ -32,7 +32,7 @@ package object reflection {
      * Tries to convert the current instance to the given type argument - which is NOT erased at runtime;
      * if the cast if possible, returns Some with the cast instance - or None otherwise.
      */
-    def as[T: ClassTag](): Option[T] =
+    def safeAs[T: ClassTag]: Option[T] =
       if (classTag[T].runtimeClass.isInstance(self))
         Some(self.asInstanceOf[T])
       else
