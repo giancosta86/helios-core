@@ -10,12 +10,12 @@ import info.gianlucacosta.helios.reflection.ClassUtils.ClassExtensions
  *   <li>the settable facet interface name must extend `SettableFacet` (or a subtrait, like `TimestampedFacet`)
  *   and possibly its related read-only facet; also, its name must end with `Settable` - and the `Òptional` modifier
  *   is supported, too, as in `HasOptionalCodeSettable`.</li>
- *   <li>it must also expose a `set` method returning either a <strong>clone</strong> of the object,
- *       with just a single changed property - the one of the facet - or <strong>the object itself</strong>,
- *       if the property hasn't actually changed: this architecture can be usually achieved
- *       by keeping a private var in the trait itself, referenced by the getter expected by the Facet
- *       protocol, as well as by the setter, which should return `this.type` and check whether the new value
- *       is different from the old value.</li>
+ *
+ *   <li>it must expose a `setPROPERTY>` method, with return-type `this.type`, returning either a <strong>clone</strong>
+ *   of the object, with just a single changed property - the one of the facet - or <strong>the object itself</strong>,
+ *   if the property hasn't actually changed: this architecture can be usually achieved
+ *   by keeping a private var in the trait itself, referenced by the getter expected by the Facet
+ *   protocol, as well as by the setter, which should check whether the new value is different from the old value.</li>
  * </ul>
  */
 trait SettableFacet extends Prototype with Facet
