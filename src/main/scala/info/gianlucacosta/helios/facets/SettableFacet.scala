@@ -9,10 +9,12 @@ import info.gianlucacosta.helios.reflection.ClassExtensions
  * <ul>
  *   <li>the facet interface name must also end with `Settable`; the `Òptional` modifier is supported, too,
  *       as in `HasOptionalCodeSettable`</li>
- *   <li>it must also expose a `set` method returning a <strong>clone</strong> of the object,
- *       with just a single changed property - the one of the facet: this can be usually achieved
+ *   <li>it must also expose a `set` method returning either a <strong>clone</strong> of the object,
+ *       with just a single changed property - the one of the facet - or <strong>the object itself</strong>,
+ *       if the property hasn't actually changed: this architecture can be usually achieved
  *       by keeping a private var in the trait itself, referenced by the getter expected by the Facet
- *       protocol, as well as by the setter, which should return `this.type`.</li>
+ *       protocol, as well as by the setter, which should return `this.type` and check whether the new value
+ *       is different from the old value.</li>
  * </ul>
  */
 trait SettableFacet extends Prototype with Facet

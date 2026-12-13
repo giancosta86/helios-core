@@ -6,7 +6,7 @@ import scala.reflect.{ClassTag, classTag}
  * A facet is merely an interface - extending the `Facet` flag interface -
  * having a name starting with "Has" and declaring a getter named after the facet:
  * for example, the `HasName` facet should extend Facet
- * and expose just a single getter - `name`.
+ * and expose just a single getter - `name`; of course, it can also include other members.
  *
  * The described convention is the cornerstone of the entire Facet API,
  * accessible from the Facet and [[SettableFacet]]  objects.
