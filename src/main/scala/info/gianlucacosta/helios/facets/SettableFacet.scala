@@ -7,8 +7,8 @@ import info.gianlucacosta.helios.reflection.ClassExtensions
  * SettableFacet extends [[Facet]] and its protocol with a few additional rules:
  *
  * <ul>
- *   <li>the facet interface name must also end with `Settable`; the `Òptional` modifier is supported, too,
- *       as in `HasOptionalCodeSettable`</li>
+ *   <li>the settable facet interface name must extend `SettableFacet` and possibly its related read-only facet;
+ *   also, its name must end with `Settable`; the `Òptional` modifier is supported, too, as in `HasOptionalCodeSettable`</li>
  *   <li>it must also expose a `set` method returning either a <strong>clone</strong> of the object,
  *       with just a single changed property - the one of the facet - or <strong>the object itself</strong>,
  *       if the property hasn't actually changed: this architecture can be usually achieved
