@@ -1,7 +1,6 @@
 package info.gianlucacosta.helios.io
 
 import java.io.{BufferedReader, Reader}
-
 import scala.annotation.tailrec
 
 /**

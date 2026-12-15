@@ -1,9 +1,8 @@
 package info.gianlucacosta.helios
 
-import java.time.Duration
-
 import info.gianlucacosta.helios.time.DurationExtensions
 
+import java.time.Duration
 import scala.language.implicitConversions
 
 

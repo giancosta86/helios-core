@@ -1,7 +1,5 @@
 package info.gianlucacosta.helios.facets
 
-import scala.reflect.{ClassTag, classTag}
-
 /**
  * A facet is merely an interface - extending the `Facet` flag interface -
  * having a name starting with "Has" and declaring a getter named after the facet:

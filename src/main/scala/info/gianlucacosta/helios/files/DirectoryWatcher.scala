@@ -3,7 +3,6 @@ package info.gianlucacosta.helios.files
 import java.nio.file._
 import java.time.Duration
 import java.util.concurrent.TimeUnit
-
 import scala.collection.JavaConversions._
 
 /**
