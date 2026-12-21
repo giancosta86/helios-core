@@ -19,7 +19,8 @@ object DoubleUtils {
      * @return Some(Long value) if the test succeeded, None otherwise
      */
     def asLong: Option[Long] = {
-      val roundedValue: Long = math.round(self)
+      val roundedValue: Long =
+        math.round(self)
 
       if (self - roundedValue == 0) {
         Some(roundedValue)
@@ -39,7 +40,9 @@ object DoubleUtils {
      * @return A user-friendly string representation
      */
     def toSmartString(maxFractionDigits: Int): String = {
-      val formatter = NumberFormat.getNumberInstance(Locale.ENGLISH)
+      val formatter =
+        NumberFormat.getNumberInstance(Locale.ENGLISH)
+
       formatter.setMaximumFractionDigits(maxFractionDigits)
       formatter.setGroupingUsed(false)
 

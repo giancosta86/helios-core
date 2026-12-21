@@ -4,14 +4,18 @@ import java.util.Properties
 
 /**
  * Provides artifact information after reading it from
- * a <b>ArtifactInfo.properties</b> file
+ * an <b>ArtifactInfo.properties</b> file
  * located in the same package as the concrete class.
  */
 trait PropertyArtifactInfo extends ArtifactInfo {
   private lazy val properties =
     new Properties() {
       load(
-        PropertyArtifactInfo.this.getClass.getResourceAsStream("ArtifactInfo.properties")
+        PropertyArtifactInfo.this
+          .getClass
+          .getResourceAsStream(
+            "ArtifactInfo.properties"
+          )
       )
     }
 

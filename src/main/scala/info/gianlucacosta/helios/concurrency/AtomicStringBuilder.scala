@@ -2,18 +2,19 @@ package info.gianlucacosta.helios.concurrency
 
 /**
   * Provides a basic atomic buffer for writing and retrieving strings.
-  * <p>
+  *
   * It is simpler than StringBuffer, but provides the extract() method.
   */
 class AtomicStringBuilder {
-  final private val internalBuffer: StringBuilder = new StringBuilder
+  final private val internalBuffer: StringBuilder =
+    new StringBuilder
 
   /**
     * Atomically appends a string to the buffer
     *
     * @param string The string to print out
     */
-  def print(string: String) {
+  def print(string: String): Unit = {
     synchronized {
       internalBuffer.append(string)
     }
@@ -24,7 +25,7 @@ class AtomicStringBuilder {
     *
     * @param string The line to print out
     */
-  def println(string: String) {
+  def println(string: String): Unit = {
     synchronized {
       print(string + "\n")
     }
@@ -37,8 +38,11 @@ class AtomicStringBuilder {
     */
   def extract(): String = {
     synchronized {
-      val result = internalBuffer.toString
+      val result =
+        internalBuffer.toString
+
       internalBuffer.setLength(0)
+
       result
     }
   }

@@ -1,7 +1,7 @@
 package info.gianlucacosta.helios.collections
 
 object MapUtils {
-  implicit class MapOfListExtensions[K, V](self: Map[K, List[V]]) {
+  implicit class MapOfListsExtensions[K, V](self: Map[K, List[V]]) {
     /**
      * In a Map[K, List[V]], prepends the given V to the list associated with the given K,
      * creating such list if necessary.
