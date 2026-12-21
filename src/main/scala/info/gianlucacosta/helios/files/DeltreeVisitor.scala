@@ -1,8 +1,8 @@
 package info.gianlucacosta.helios.files
 
 import java.io.IOException
-import java.nio.file.{FileVisitResult, Files, Path, SimpleFileVisitor}
 import java.nio.file.attribute.BasicFileAttributes
+import java.nio.file.{FileVisitResult, Files, Path, SimpleFileVisitor}
 
 private class DeltreeVisitor extends SimpleFileVisitor[Path] {
   private var _errorsFound =
