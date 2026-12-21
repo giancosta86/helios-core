@@ -1,60 +1,95 @@
 package info.gianlucacosta.helios.files
 
-import java.nio.file._
+import java.io.IOException
+import java.nio.file.{Files, Path}
 import java.time.Duration
-import java.util.concurrent.TimeUnit
 import scala.collection.JavaConversions._
 
-/**
-  * Daemon thread checking for changes (create/modify/delete) in the given directory.
-  *
-  * To use it, just create a subclass and call its start() method
-  *
-  * @param directory The directory to monitor
-  * @param timeout   The polling timeout, used by the internal NIO watcher and when the directory is no more available
-  */
-abstract class DirectoryWatcher(directory: Path, timeout: Duration) extends Thread {
-  private val watcher = FileSystems.getDefault.newWatchService()
+abstract class DirectoryWatcher(
+                      directory: Path,
+                      pollInterval: Duration,
+                      filter: Path => Boolean =
+                        _ => true
+                      ) {
+  private var _snapshot: List[Path] =
+    Nil
 
-  setDaemon(true)
+  def snapshot: List[Path] =
+    _snapshot
 
-  /**
-    * Method called when file events are triggered
-    *
-    * @param events A list of WatchEvent objects
-    */
-  def onEvents(events: List[WatchEvent[_]])
+  private val activeLock =
+    new Object
 
+  private var _active: Boolean =
+    false
 
-  override def run(): Unit = {
-    while (true) {
-      if (Files.isDirectory(directory)) {
-        directory.register(
-          watcher,
-          StandardWatchEventKinds.ENTRY_CREATE,
-          StandardWatchEventKinds.ENTRY_MODIFY,
-          StandardWatchEventKinds.ENTRY_DELETE)
+  def active: Boolean =
+    _active
 
-        var keyValid = true
-
-        while (keyValid) {
-          val watchKey = watcher.poll(timeout.toMillis, TimeUnit.MILLISECONDS)
-
-          if (watchKey != null) {
-            val events = watchKey.pollEvents().toList
-
-            if (events.nonEmpty) {
-              onEvents(events)
-            }
-
-            keyValid = watchKey.reset()
-          } else {
-            keyValid = Files.isDirectory(directory)
-          }
-        }
+  def start(): Unit = {
+    activeLock.synchronized {
+      if (_active) {
+        return
       }
 
-      Thread.sleep(timeout.toMillis)
+      _active =
+        true
+
+      activeLock.notifyAll()
+    }
+  }
+
+  def stop(): Unit = {
+    activeLock.synchronized {
+      if (!_active) {
+        return
+      }
+
+      _active =
+        false
+    }
+  }
+
+  private def refreshList(): Unit = {
+    val updatedList: List[Path] =
+      try {
+        Files
+          .list(directory)
+          .iterator()
+          .filter(filter)
+          .toList
+      } catch {
+        case _: IOException =>
+          Nil
+      }
+
+    if (updatedList != _snapshot) {
+      onListChanged(updatedList)
+
+      _snapshot =
+        updatedList
+    }
+  }
+
+  protected def onListChanged(updatedList: List[Path]): Unit
+
+  new Thread {
+    setDaemon(true)
+
+    start()
+
+    override def run(): Unit = {
+      while (true) {
+        activeLock.synchronized {
+          while (!_active) {
+            activeLock.wait()
+          }
+        }
+
+        refreshList()
+
+        Thread.sleep(pollInterval.toMillis)
+      }
     }
   }
 }
