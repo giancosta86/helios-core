@@ -1,8 +1,8 @@
 package info.gianlucacosta.helios.desktop
 
 import java.awt.Desktop
-import java.io.File
 import java.net.URI
+import java.nio.file.{Path, Paths}
 
 /**
   * Desktop utilities
@@ -11,14 +11,18 @@ object DesktopUtils {
   /**
     * Invoked when an exception occurs
     */
-  type ExceptionCallback = (Exception) => Unit
+  type ExceptionCallback =
+    (Exception) => Unit
 
-  private val EmptyExceptionCallBack: ExceptionCallback = (ex: Exception) => {}
+  private val EmptyExceptionCallBack: ExceptionCallback =
+    (_: Exception) => {}
 
-
-  private def runInThread(action: (Desktop) => Unit, exceptionCallback: ExceptionCallback) {
+  private def runInThread(
+                           action: (Desktop) => Unit,
+                           exceptionCallback: ExceptionCallback
+                         ): Unit = {
     val externalThread = new Thread() {
-      override def run() {
+      override def run(): Unit = {
         try {
           val desktop = Desktop.getDesktop
 
@@ -37,51 +41,42 @@ object DesktopUtils {
     externalThread.start()
   }
 
-
   /**
     * Opens the given URL in a browser, without freezing the app.
-    *
-    * Throws an exception in case of errors.
     *
     * @param url               The url to open
     * @param exceptionCallback Callback invoked in case of exception
     */
-  def openBrowser(url: String, exceptionCallback: ExceptionCallback = EmptyExceptionCallBack) {
+  def openBrowser(url: String, exceptionCallback: ExceptionCallback = EmptyExceptionCallBack): Unit =
     runInThread(
-      desktop => desktop.browse(new URI(url)),
+      desktop =>
+        desktop.browse(new URI(url)),
       exceptionCallback
     )
-  }
-
 
   /**
     * Opens the given file using the user's desktop environment settings, without freezing the app.
     *
-    * Throws an exception in case of errors.
-    *
     * @param file              The file to open
     * @param exceptionCallback Callback invoked in case of exception
     */
-  def openFile(file: File, exceptionCallback: ExceptionCallback = EmptyExceptionCallBack): Unit = {
+  def openFile(
+                file: Path,
+                exceptionCallback: ExceptionCallback =
+                  EmptyExceptionCallBack
+              ): Unit =
     runInThread(
-      desktop => desktop.open(file),
+      desktop =>
+        desktop.open(file.toFile),
       exceptionCallback
     )
-  }
-
 
   /**
     * Returns the user's home directory, if available
     *
     * @return Some(user home directory) or None
     */
-  def homeDirectory: Option[File] = {
-    val userHomeProperty = System.getProperty("user.home")
-
-    if (userHomeProperty == null) {
-      None
-    } else {
-      Some(new File(userHomeProperty))
-    }
-  }
+  def homeDirectory: Option[Path] =
+      Option(System.getProperty("user.home"))
+        .map(Paths.get(_))
 }
