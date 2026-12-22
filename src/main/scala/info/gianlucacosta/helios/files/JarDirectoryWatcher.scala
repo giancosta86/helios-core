@@ -10,6 +10,9 @@ abstract class JarDirectoryWatcher(directory: Path, pollInterval: Duration)
     pollInterval =
       pollInterval,
     filter =
-      _.endsWith(".jar")
+      _
+        .getFileName
+        .toString
+        .endsWith(".jar")
   )
 
