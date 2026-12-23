@@ -1,7 +1,7 @@
 package info.gianlucacosta.helios.facets
 
 import info.gianlucacosta.helios.facets.Facet.{FacetExtensions, FacetInterfaceExtensions}
-import info.gianlucacosta.helios.reflection.ClassUtils.ClassExtensions
+import info.gianlucacosta.helios.reflection.ClassOps.ClassExtensions
 
 /**
  * SettableFacet extends [[Facet]] and its protocol with a few additional rules:

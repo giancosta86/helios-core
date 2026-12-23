@@ -2,7 +2,7 @@ package info.gianlucacosta.helios.reflection
 
 import scala.reflect.{ClassTag, classTag}
 
-object AnyRefUtils {
+object AnyRefOps {
   implicit class AnyRefExtensions(self: AnyRef) {
     /**
      * Tries to convert the current instance to the given type argument - which is NOT erased at runtime;

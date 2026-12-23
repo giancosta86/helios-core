@@ -2,7 +2,7 @@ package info.gianlucacosta.helios.time
 
 import java.time.Duration
 
-object DurationUtils {
+object DurationOps {
   /**
    * Simple and useful extensions for Duration - in particular:
    * <ul>

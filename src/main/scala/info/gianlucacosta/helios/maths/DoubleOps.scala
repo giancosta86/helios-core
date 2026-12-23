@@ -6,8 +6,9 @@ import java.util.Locale
 /**
   * Number-related utilities
   */
-object DoubleUtils {
-  private val defaultFormatter = NumberFormat.getNumberInstance(Locale.ENGLISH)
+object DoubleOps {
+  private val defaultFormatter =
+    NumberFormat.getNumberInstance(Locale.ENGLISH)
   defaultFormatter.setMaximumFractionDigits(2)
   defaultFormatter.setGroupingUsed(false)
 

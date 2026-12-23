@@ -5,7 +5,7 @@ import java.nio.file.{Files, Path}
 /**
   * File-related utilities
   */
-object PathUtils {
+object PathOps {
   implicit class PathExtensions(self: Path) {
     /**
      * Deletes the given directory and its subtree

@@ -1,6 +1,8 @@
 package info.gianlucacosta.helios.reflection
 
-object ClassUtils {
+import java.lang.reflect.Modifier
+
+object ClassOps {
   implicit class ClassExtensions(self: Class[_]) {
     /**
      * Returns the set of all the interfaces implemented - directed or indirectly - by this class.
@@ -23,5 +25,12 @@ object ClassUtils {
         declaredInterfaces ++ parentsOfDeclaredInterfaces ++ inheritedInterfaces
       }
     }
+
+    /**
+     * Returns whether the class is neither abstract nor an interface.
+     */
+    def isConcrete: Boolean =
+      !Modifier.isAbstract(self.getModifiers) &&
+        !self.isInterface
   }
 }
