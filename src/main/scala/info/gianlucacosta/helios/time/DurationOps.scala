@@ -20,11 +20,11 @@ object DurationOps {
    * </ul>
    */
   implicit class DurationExtensions(self: Duration) extends Ordered[Duration] {
-    def +(that: Duration): DurationExtensions =
-      DurationExtensions(self.plus(that))
+    def +(that: Duration): Duration =
+      self.plus(that)
 
-    def -(that: Duration): DurationExtensions =
-      DurationExtensions(self.minus(that))
+    def -(that: Duration): Duration =
+      self.minus(that)
 
     override def compare(that: Duration): Int =
       self.compareTo(that)
